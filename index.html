@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IA Motion Gallery — Portfolio Artistique & Cinéma Génératif</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts : Playfair Display & Cormorant Garamond + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Configuration Tailwind personnalisée -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0B0B0E',
+            charcoal: '#141419',
+            slateDark: '#1C1C24',
+            champagne: '#D4AF37',
+            champagneLight: '#E8CC70',
+            ivory: '#F4F4F6',
+            paper: '#FAF9F6',
+            paperCard: '#FFFFFF',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Transitions fluides globales */
+    body {
+      transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Barres de défilement personnalisées */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.65);
+    }
+
+    /* Effets de galerie et cartes */
+    .art-card {
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .art-card:hover {
+      transform: translateY(-6px);
+    }
+    .art-card-canvas {
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .art-card:hover .art-card-canvas {
+      transform: scale(1.04);
+    }
+
+    /* Animations modales */
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    .modal-animate {
+      animation: fadeInScale 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Ligne dorée décorative */
+    .gold-hairline {
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
+      height: 1px;
+    }
+  </style>
+</head>
+
+<body class="bg-paper text-neutral-900 dark:bg-obsidian dark:text-ivory font-sans antialiased selection:bg-champagne/30 selection:text-champagne">
+
+  <!-- ==================== NAVIGATION FIXE ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-paper/85 dark:bg-obsidian/80 border-b border-neutral-200/70 dark:border-white/[0.07] transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Logo & Identité -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <span class="w-8 h-8 rounded-full border border-champagne/70 flex items-center justify-center text-champagne group-hover:bg-champagne group-hover:text-obsidian transition-all duration-300">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-serif tracking-[0.18em] text-sm sm:text-base font-semibold uppercase text-neutral-900 dark:text-ivory">
+            IA Motion Gallery
+          </span>
+          <span class="text-[10px] tracking-[0.25em] uppercase text-neutral-500 dark:text-neutral-400 hidden sm:block">
+            Exposition Numérique
+          </span>
+        </div>
+      </a>
+
+      <!-- Liens d'ancrage Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.16em] font-medium text-neutral-600 dark:text-neutral-300">
+        <a href="#exposition" class="hover:text-champagne transition-colors py-2">Exposition</a>
+        <a href="#demarche" class="hover:text-champagne transition-colors py-2">Démarche</a>
+        <a href="#atelier" class="hover:text-champagne transition-colors py-2">Atelier</a>
+        <a href="#contact" class="hover:text-champagne transition-colors py-2">Contact</a>
+      </nav>
+
+      <!-- Actions : Télécharger HTML + Mode Conservateur + Bascule Thème + Menu Mobile -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Bouton Télécharger index.html pour GitHub -->
+        <button id="downloadHtmlBtn" type="button"
+          class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium tracking-wide border border-neutral-300/80 dark:border-white/15 text-neutral-700 dark:text-neutral-200 hover:border-champagne dark:hover:border-champagne hover:text-champagne transition-all duration-300"
+          title="Télécharger le fichier index.html autonome pour GitHub Pages">
+          <svg class="w-3.5 h-3.5 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Exporter HTML</span>
+        </button>
+
+        <!-- Bouton Mode Conservateur (Ajouter une œuvre) -->
+        <button id="openCuratorBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full text-xs font-medium tracking-wide border border-champagne/50 text-neutral-800 dark:text-champagne hover:bg-champagne hover:text-obsidian dark:hover:text-obsidian transition-all duration-300"
+          title="Ajouter une œuvre personnelle au portfolio">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span class="hidden sm:inline">Ajouter une œuvre</span>
+          <span class="sm:hidden">Œuvre</span>
+        </button>
+
+        <!-- Bouton Bascule Mode Sombre / Clair -->
+        <button id="themeToggleBtn" type="button" aria-label="Basculer le thème sombre ou clair"
+          class="p-2.5 rounded-full border border-neutral-300/80 dark:border-white/10 text-neutral-700 dark:text-neutral-200 hover:border-champagne dark:hover:border-champagne hover:text-champagne transition-all duration-300">
+          <!-- Icône Soleil (visible en mode sombre) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Icône Lune (visible en mode clair) -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Bouton Menu Mobile -->
+        <button id="mobileMenuBtn" type="button" aria-label="Menu de navigation"
+          class="md:hidden p-2.5 rounded-full border border-neutral-300/80 dark:border-white/10 text-neutral-700 dark:text-neutral-200">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Mobile déroulante -->
+    <div id="mobileNav" class="hidden md:hidden border-t border-neutral-200 dark:border-white/10 bg-paper/95 dark:bg-obsidian/95 px-6 py-5 space-y-3">
+      <a href="#exposition" class="mobile-link block py-2 text-xs uppercase tracking-[0.18em] text-neutral-700 dark:text-neutral-200 hover:text-champagne">Exposition</a>
+      <a href="#demarche" class="mobile-link block py-2 text-xs uppercase tracking-[0.18em] text-neutral-700 dark:text-neutral-200 hover:text-champagne">Démarche</a>
+      <a href="#atelier" class="mobile-link block py-2 text-xs uppercase tracking-[0.18em] text-neutral-700 dark:text-neutral-200 hover:text-champagne">Atelier</a>
+      <a href="#contact" class="mobile-link block py-2 text-xs uppercase tracking-[0.18em] text-neutral-700 dark:text-neutral-200 hover:text-champagne">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==================== 1. SECTION HERO IMMERSIVE ==================== -->
+  <section id="top" class="relative min-h-[92vh] flex items-center justify-center pt-24 pb-16 overflow-hidden">
+    <!-- Canvas génératif d'arrière-plan (toile en mouvement fluide or & bleu nuit) -->
+    <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-85 dark:opacity-90"></canvas>
+    
+    <!-- Dégradé de fondu doux vers la section suivante -->
+    <div class="absolute inset-0 bg-gradient-to-b from-paper/35 via-paper/55 to-paper dark:from-obsidian/30 dark:via-obsidian/60 dark:to-obsidian pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-champagne/40 bg-white/60 dark:bg-charcoal/70 backdrop-blur-md mb-8">
+        <span class="w-1.5 h-1.5 rounded-full bg-champagne animate-pulse"></span>
+        <span class="text-[11px] uppercase tracking-[0.24em] text-neutral-700 dark:text-champagneLight font-medium">
+          Collection Permanente &bull; Cinéma Génératif
+        </span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight leading-[1.08] text-neutral-900 dark:text-ivory mb-6">
+        IA Motion <span class="italic text-champagne">Gallery</span>
+      </h1>
+
+      <p class="font-serif italic text-xl sm:text-2xl md:text-[26px] text-neutral-700 dark:text-neutral-200 max-w-2xl mx-auto leading-relaxed mb-7">
+        « Explorer la frontière entre peinture numérique, architecture onirique et cinéma génératif »
+      </p>
+
+      <!-- Note d'intention synthétique de l'artiste -->
+      <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-xl mx-auto leading-relaxed font-light mb-10">
+        Conçue comme un espace de contemplation numérique, cette galerie rassemble des œuvres où l'intelligence artificielle devient pinceau, caméra et chambre noire — donnant souffle et temporalité à la matière picturale comme aux rêves architecturaux.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#exposition"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-champagne text-obsidian font-medium text-xs uppercase tracking-[0.2em] hover:bg-champagneLight transition-all duration-300 shadow-lg shadow-champagne/15">
+          Explorer l'exposition
+        </a>
+        <button id="openShowreelBtn" type="button"
+          class="w-full sm:w-auto px-7 py-3.5 rounded-full border border-neutral-400/60 dark:border-white/15 bg-white/50 dark:bg-charcoal/60 backdrop-blur-md text-neutral-900 dark:text-ivory hover:border-champagne dark:hover:border-champagne text-xs uppercase tracking-[0.18em] transition-all duration-300 inline-flex items-center justify-center gap-2.5">
+          <svg class="w-3.5 h-3.5 text-champagne" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          Visionner l'œuvre phare
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-hairline max-w-6xl mx-auto"></div>
+
+  <!-- ==================== 2. GALERIE INTERACTIVE & FILTRES ==================== -->
+  <section id="exposition" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
+    
+    <!-- En-tête de l'exposition -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.26em] text-champagne font-medium block mb-3">
+          Salles d'exposition
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-normal text-neutral-900 dark:text-ivory">
+          Œuvres Sélectionnées
+        </h2>
+      </div>
+
+      <!-- Barre de recherche discrète -->
+      <div class="relative w-full lg:w-72">
+        <input id="searchInput" type="text" placeholder="Rechercher un titre, un motif..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-full text-sm bg-white dark:bg-charcoal border border-neutral-200 dark:border-white/10 text-neutral-900 dark:text-ivory placeholder-neutral-400 focus:outline-none focus:border-champagne transition-colors" />
+        <svg class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Onglets de filtrage par collection avec compteurs -->
+    <div id="filterTabs" class="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-12" role="tablist" aria-label="Filtrer par collection">
+      <!-- Généré dynamiquement par JS -->
+    </div>
+
+    <!-- Grille asymétrique élégante des œuvres -->
+    <div id="galleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
+      <!-- Cartes d'œuvres injectées dynamiquement par JS -->
+    </div>
+
+    <!-- Message si aucun résultat -->
+    <div id="emptyState" class="hidden text-center py-20 rounded-2xl border border-dashed border-neutral-300 dark:border-white/10">
+      <p class="font-serif italic text-xl text-neutral-500 dark:text-neutral-400 mb-4">
+        Aucune œuvre ne correspond à cette recherche dans la salle actuelle.
+      </p>
+      <button id="resetFiltersBtn" type="button"
+        class="px-5 py-2 rounded-full text-xs uppercase tracking-[0.18em] border border-champagne text-champagne hover:bg-champagne hover:text-obsidian transition-colors">
+        Afficher toute la collection
+      </button>
+    </div>
+  </section>
+
+  <div class="gold-hairline max-w-6xl mx-auto"></div>
+
+  <!-- ==================== 4. SECTION DÉMARCHE & ATELIER ==================== -->
+  <section id="demarche" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      <!-- Colonne gauche : Manifeste artistique -->
+      <div class="lg:col-span-5">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-champagne font-medium block mb-3">
+          Manifeste
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-normal leading-tight text-neutral-900 dark:text-ivory mb-6">
+          L'algorithme comme pinceau, le mouvement comme respiration
+        </h2>
+        <div class="space-y-4 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 font-light leading-relaxed">
+          <p>
+            Loin de la simple prouesse technique, <strong class="font-medium text-neutral-900 dark:text-ivory">IA Motion Gallery</strong> interroge ce qui naît lorsque la texture d'une peinture au couteau, la solennité d'une architecture monumentale ou la mélancolie d'un plan séquence entrent en vibration.
+          </p>
+          <p>
+            Chaque pièce est pensée comme un tableau vivant : une invitation à ralentir le regard pour observer la lumière glisser sur la matière, les perspectives se métamorphoser et l'imaginaire prendre corps dans le temps.
+          </p>
+        </div>
+      </div>
+
+      <!-- Colonne droite : Processus créatif en 3 temps (Atelier) -->
+      <div id="atelier" class="lg:col-span-7 space-y-5">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-champagne font-medium block mb-2">
+          L'Atelier &bull; Processus en 3 temps
+        </span>
+
+        <!-- Étape 1 -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-charcoal border border-neutral-200/80 dark:border-white/[0.07] transition-all hover:border-champagne/40">
+          <div class="flex items-start gap-5">
+            <span class="font-serif italic text-3xl text-champagne shrink-0">01.</span>
+            <div>
+              <h3 class="font-serif text-xl text-neutral-900 dark:text-ivory mb-2">
+                Intention &amp; Composition picturale
+              </h3>
+              <p class="text-sm text-neutral-600 dark:text-neutral-400 font-light leading-relaxed">
+                Tout commence par une image fixe matricielle (*keyframe*). Travail de la palette chromatique, de l'empâtement pictural ou du cadrage architectural afin de poser l'émotion fondatrice avant même le premier mouvement.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Étape 2 -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-charcoal border border-neutral-200/80 dark:border-white/[0.07] transition-all hover:border-champagne/40">
+          <div class="flex items-start gap-5">
+            <span class="font-serif italic text-3xl text-champagne shrink-0">02.</span>
+            <div>
+              <h3 class="font-serif text-xl text-neutral-900 dark:text-ivory mb-2">
+                Chorégraphie du mouvement
+              </h3>
+              <p class="text-sm text-neutral-600 dark:text-neutral-400 font-light leading-relaxed">
+                Direction des trajectoires de caméra et de la physique interne de la scène via les modèles génératifs vidéo. Contrôle de la lenteur, des transitions oniriques et de la cohérence temporelle.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Étape 3 -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-charcoal border border-neutral-200/80 dark:border-white/[0.07] transition-all hover:border-champagne/40">
+          <div class="flex items-start gap-5">
+            <span class="font-serif italic text-3xl text-champagne shrink-0">03.</span>
+            <div>
+              <h3 class="font-serif text-xl text-neutral-900 dark:text-ivory mb-2">
+                Montage, Étalonnage &amp; Paysage sonore
+              </h3>
+              <p class="text-sm text-neutral-600 dark:text-neutral-400 font-light leading-relaxed">
+                Assemblage des séquences, harmonisation colorimétrique haute définition et création d'une texture sonore minimaliste pour achever l'immersion sensorielle.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="gold-hairline max-w-6xl mx-auto"></div>
+
+  <!-- ==================== 6. SECTION CONTACT & FOOTER SOBRE ==================== -->
+  <section id="contact" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-[11px] uppercase tracking-[0.26em] text-champagne font-medium block mb-3">
+        Correspondance
+      </span>
+      <h2 class="font-serif text-3xl sm:text-5xl font-normal text-neutral-900 dark:text-ivory mb-4">
+        Échanger autour d'une œuvre ou d'un projet
+      </h2>
+      <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 font-light max-w-xl mx-auto">
+        Pour une exposition numérique, une collaboration artistique, une commande visuelle ou simplement partager un regard sur les créations présentées.
+      </p>
+    </div>
+
+    <form id="contactForm" class="p-7 sm:p-10 rounded-3xl bg-white dark:bg-charcoal border border-neutral-200/80 dark:border-white/[0.07] space-y-6 shadow-xl shadow-black/5 dark:shadow-black/30">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <label for="contactName" class="block text-xs uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400 mb-2">Nom / Institution</label>
+          <input id="contactName" type="text" required placeholder="Camille Laurent"
+            class="w-full px-4 py-3 rounded-xl bg-paper dark:bg-obsidian border border-neutral-200 dark:border-white/10 text-sm text-neutral-900 dark:text-ivory focus:outline-none focus:border-champagne transition-colors" />
+        </div>
+        <div>
+          <label for="contactEmail" class="block text-xs uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400 mb-2">Adresse e-mail</label>
+          <input id="contactEmail" type="email" required placeholder="camille@exemple.fr"
+            class="w-full px-4 py-3 rounded-xl bg-paper dark:bg-obsidian border border-neutral-200 dark:border-white/10 text-sm text-neutral-900 dark:text-ivory focus:outline-none focus:border-champagne transition-colors" />
+        </div>
+      </div>
+
+      <div>
+        <label for="contactSubject" class="block text-xs uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400 mb-2">Objet de l'échange</label>
+        <select id="contactSubject"
+          class="w-full px-4 py-3 rounded-xl bg-paper dark:bg-obsidian border border-neutral-200 dark:border-white/10 text-sm text-neutral-900 dark:text-ivory focus:outline-none focus:border-champagne transition-colors">
+          <option value="exposition">Exposition / Diffusion culturelle</option>
+          <option value="collaboration">Collaboration artistique</option>
+          <option value="commande">Création sur mesure / Direction visuelle</option>
+          <option value="autre">Message libre</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="contactMessage" class="block text-xs uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400 mb-2">Votre message</label>
+        <textarea id="contactMessage" rows="4" required placeholder="Parlez-moi de votre projet ou de l'œuvre qui vous a interpellé..."
+          class="w-full px-4 py-3 rounded-xl bg-paper dark:bg-obsidian border border-neutral-200 dark:border-white/10 text-sm text-neutral-900 dark:text-ivory focus:outline-none focus:border-champagne transition-colors"></textarea>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+        <span class="text-xs text-neutral-500 dark:text-neutral-400">
+          Réponse personnalisée sous 48 heures.
+        </span>
+        <button type="submit"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-champagne text-obsidian font-medium text-xs uppercase tracking-[0.2em] hover:bg-champagneLight transition-all duration-300">
+          Envoyer le message
+        </button>
+      </div>
+
+      <!-- Confirmation interactive (sans alert) -->
+      <div id="contactFeedback" class="hidden p-4 rounded-xl bg-champagne/15 border border-champagne/40 text-sm text-neutral-900 dark:text-champagneLight text-center">
+        Votre message a bien été transmis à l'atelier <strong>IA Motion Gallery</strong>. Merci pour votre intérêt.
+      </div>
+    </form>
+  </section>
+
+  <!-- Footer sobre -->
+  <footer class="border-t border-neutral-200/70 dark:border-white/[0.07] py-10 px-4 sm:px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400">
+      <div class="font-serif tracking-[0.18em] uppercase text-neutral-800 dark:text-ivory">
+        IA Motion Gallery
+      </div>
+      <div class="text-center">
+        Portfolio Artistique &bull; Chefs-d'Œuvre Animés, Peinture Numérique &amp; Cinéma Génératif
+      </div>
+      <div class="flex items-center gap-5">
+        <button id="footerDownloadHtmlBtn" type="button" class="text-champagne hover:underline transition-colors font-medium">
+          Télécharger index.html
+        </button>
+        <button id="resetDemoDataBtn" type="button" class="underline hover:text-champagne transition-colors">
+          Réinitialiser
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 3. LECTEUR VIDÉO LIGHTBOX PLEIN ÉCRAN ==================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/94 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6 lg:p-10" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    
+    <!-- Bouton Fermer Lightbox -->
+    <button id="lbCloseBtn" type="button" aria-label="Fermer le lecteur"
+      class="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 w-11 h-11 rounded-full bg-white/10 hover:bg-champagne text-white hover:text-obsidian flex items-center justify-center transition-all duration-300">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Bouton Précédent (Desktop) -->
+    <button id="lbPrevBtn" type="button" aria-label="Œuvre précédente"
+      class="lb-ui-chrome hidden lg:flex fixed left-5 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white/10 hover:bg-champagne text-white hover:text-obsidian items-center justify-center transition-all duration-300">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- Bouton Suivant (Desktop) -->
+    <button id="lbNextBtn" type="button" aria-label="Œuvre suivante"
+      class="lb-ui-chrome hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white/10 hover:bg-champagne text-white hover:text-obsidian items-center justify-center transition-all duration-300">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- Conteneur Principal Lightbox -->
+    <div id="lbModalBox" class="modal-animate w-full max-w-6xl max-h-[92vh] bg-charcoal border border-white/10 rounded-3xl overflow-hidden flex flex-col lg:flex-row shadow-2xl transition-all duration-500">
+      
+      <!-- Zone Média / Lecteur Cinématographique (Gauche / Haut) -->
+      <div id="lbMediaContainer" class="relative w-full lg:w-[65%] bg-black flex flex-col justify-between aspect-video lg:aspect-auto lg:min-h-[540px] select-none overflow-hidden transition-all duration-500">
+        
+        <!-- 1. Canvas d'animation générative haute définition (pour les œuvres natives de la galerie) -->
+        <canvas id="lbArtCanvas" class="w-full h-full object-cover block"></canvas>
+
+        <!-- 2. Lecteur Vidéo HTML5 (si URL MP4/WebM fournie) -->
+        <video id="lbHtmlVideo" class="hidden w-full h-full object-contain bg-black" loop playsinline></video>
+
+        <!-- 3. Iframe Embed (si URL YouTube / Vimeo fournie) -->
+        <iframe id="lbIframeVideo" class="hidden w-full h-full border-0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+
+        <!-- Bouton flottant Mode Contemplation (masque les panneaux pour observer la toile seule) -->
+        <button id="lbContemplationBtn" type="button"
+          class="absolute top-4 right-4 z-20 px-3.5 py-1.5 rounded-full bg-black/55 hover:bg-champagne text-white hover:text-obsidian backdrop-blur-md border border-white/15 text-[11px] uppercase tracking-[0.16em] transition-all duration-300 flex items-center gap-1.5"
+          title="Masquer les panneaux éditoriaux pour contempler l'œuvre">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span id="lbContemplationLabel">Contemplation</span>
+        </button>
+
+        <!-- Contrôles personnalisés du lecteur (pour Canvas & Vidéo HTML5) -->
+        <div id="lbCustomControls" class="lb-ui-chrome absolute inset-x-0 bottom-0 p-4 sm:p-5 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex flex-col gap-3 transition-opacity duration-300">
+          <!-- Barre de progression cliquable -->
+          <div id="lbProgressBar" class="w-full h-1.5 bg-white/20 rounded-full cursor-pointer overflow-hidden group">
+            <div id="lbProgressFill" class="h-full bg-champagne w-0 transition-all duration-100"></div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-white/90">
+            <div class="flex items-center gap-4">
+              <!-- Bouton Lecture / Pause -->
+              <button id="lbPlayPauseBtn" type="button" class="hover:text-champagne transition-colors flex items-center gap-1.5" aria-label="Lecture ou Pause">
+                <svg id="lbPauseIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="6" y="4" width="4" height="16"></rect>
+                  <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+                <svg id="lbPlayIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+              </button>
+
+              <!-- Bouton Ambiance Sonore Générative / Muet -->
+              <button id="lbSoundBtn" type="button" class="hover:text-champagne transition-colors flex items-center gap-1.5" title="Activer / Couper l'ambiance sonore">
+                <svg id="lbSoundOffIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <line x1="23" y1="9" x2="17" y2="15"></line>
+                  <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+                <svg id="lbSoundOnIcon" class="w-4 h-4 hidden text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <span id="lbSoundLabel" class="hidden sm:inline text-[11px] tracking-wider uppercase text-white/70">Son coupé</span>
+              </button>
+
+              <!-- Timer -->
+              <span id="lbTimeDisplay" class="font-mono text-[11px] text-white/70">00:00 / 00:30</span>
+            </div>
+
+            <!-- Plein écran -->
+            <button id="lbFullscreenBtn" type="button" class="hover:text-champagne transition-colors" aria-label="Plein écran">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panneau Latéral Éditorial (Droite / Bas) -->
+      <div id="lbEditorialPanel" class="w-full lg:w-[35%] p-6 sm:p-8 flex flex-col justify-between overflow-y-auto text-ivory bg-charcoal transition-all duration-300">
+        <div>
+          <!-- Métadonnées Collection & Année -->
+          <div class="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.2em] text-champagne mb-2">
+            <span id="lbCollection">Collection</span>
+            <span id="lbYear" class="text-neutral-400">2026</span>
+          </div>
+
+          <!-- Hommage / Inspiration originale -->
+          <div id="lbInspiration" class="text-xs italic font-serif text-champagneLight/90 mb-2">
+            Hommage artistique
+          </div>
+
+          <!-- Titre de l'œuvre -->
+          <h3 id="lbTitle" class="font-serif text-2xl sm:text-3xl font-normal text-ivory leading-snug mb-4">
+            Titre de l'œuvre
+          </h3>
+
+          <div class="h-px w-12 bg-champagne/50 mb-5"></div>
+
+          <!-- Note artistique -->
+          <p id="lbNote" class="text-sm text-neutral-300 font-light leading-relaxed mb-6">
+            Note artistique descriptive...
+          </p>
+
+          <!-- Onglet repliable « Genèse & Workflow » -->
+          <div class="border border-white/10 rounded-2xl overflow-hidden bg-obsidian/60">
+            <button id="toggleWorkflowBtn" type="button" aria-expanded="false"
+              class="w-full px-4 py-3.5 flex items-center justify-between text-left text-xs uppercase tracking-[0.16em] text-neutral-200 hover:text-champagne transition-colors">
+              <span class="flex items-center gap-2">
+                <svg class="w-3.5 h-3.5 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+                Genèse &amp; Workflow IA
+              </span>
+              <svg id="workflowChevron" class="w-4 h-4 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div id="workflowPanel" class="hidden px-4 pb-4 pt-1 space-y-3 text-xs text-neutral-400 border-t border-white/5">
+              <div>
+                <span class="text-neutral-200 font-medium block mb-0.5">Dialogue avec l'œuvre &amp; Direction :</span>
+                <span id="lbDirection">—</span>
+              </div>
+              <div>
+                <span class="text-neutral-200 font-medium block mb-0.5">Chorégraphie &amp; Optique :</span>
+                <span id="lbCamera">—</span>
+              </div>
+              <div>
+                <span class="text-neutral-200 font-medium block mb-0.5">Pipeline &amp; Moteur :</span>
+                <span id="lbTools" class="text-champagneLight">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation mobile / bas de panneau dans la Lightbox -->
+        <div class="pt-6 mt-6 border-t border-white/10 flex items-center justify-between">
+          <button id="lbMobilePrevBtn" type="button" class="text-xs uppercase tracking-[0.16em] text-neutral-400 hover:text-champagne flex items-center gap-1.5 py-2">
+            <span>&larr; Précédente</span>
+          </button>
+          <span id="lbCounter" class="text-[11px] font-mono text-neutral-500">1 / 9</span>
+          <button id="lbMobileNextBtn" type="button" class="text-xs uppercase tracking-[0.16em] text-neutral-400 hover:text-champagne flex items-center gap-1.5 py-2">
+            <span>Suivante &rarr;</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== 5. MODALE MODE « CONSERVATEUR » (AJOUTER UNE ŒUVRE) ==================== -->
+  <div id="curatorModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="curatorModalTitle">
+    <div class="modal-animate w-full max-w-xl bg-white dark:bg-charcoal border border-neutral-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.24em] text-champagne block mb-1">Mode Conservateur</span>
+          <h3 id="curatorModalTitle" class="font-serif text-2xl text-neutral-900 dark:text-ivory">
+            Ajouter une œuvre à la galerie
+          </h3>
+        </div>
+        <button id="closeCuratorBtn" type="button" class="w-9 h-9 rounded-full border border-neutral-300 dark:border-white/15 flex items-center justify-center text-neutral-600 dark:text-neutral-300 hover:border-champagne hover:text-champagne">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="curatorForm" class="space-y-4">
+        <div>
+          <label for="artTitle" class="block text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400 mb-1.5">Titre de l'œuvre *</label>
+          <input id="artTitle" type="text" required placeholder="Ex : Reflets Nocturnes sur la Seine"
+            class="w-full px-4 py-2.5 rounded-xl bg-paper dark:bg-obsidian border border-neutral-200 dark:border-white/10 text-sm text-neutral-900 dark:text-ivory focus:outline-none focus:border-champagne" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="artCollection" class="block text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400 mb-1.5">Collection *</label>
+            <select id="artCollection"
+              class="w-full px-4 py-2.5 rounded-xl bg-paper dark:bg-obsidian border border-neutral-200 dark:border-white/10 text-sm text-neutral-900 dark:text-ivory focus:outline-none focus:border-champagne">
+              <option value="Chefs-d'Œuvre Animés">Chefs-d'Œuvre Animés</option>
+              <option value="Peinture en Mouvement">Peinture en Mouvement</option>
+              <option value="Architectures Oniriques">Architectures Oniriques</option>
+              <option value="Fictions & Cinéma">Fictions &amp; Cinéma</option>
+            </select>
+          </div>
+          <div>
+            <label for="artYear" class="block text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400 mb-1.5">Année &amp; Durée</label>
+            <div class="flex gap-2">
+              <input id="artYear" type="text" value="2026" placeholder="2026"
+                class="w-1/2 px-3 py-2.5 rounded-xl bg-paper dark:bg-obsidian border border-neutral-200 dark:border-white/10 text-sm text-neutral-900 dark:text-ivory focus:outline-none focus:border-champagne" />
+              <input id="artDuration" type="text" value="00:30" placeholder="00:30"
+                class="w-1/2 px-3 py-2.5 rounded-xl bg-paper dark:bg-obsidian border border-neutral-200 dark:border-white/10 text-sm text-neutral-900 dark:text-ivory focus:outline-none focus:border-champagne" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="artVideoUrl" class="block text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400 mb-1.5">
+            Lien Vidéo (YouTube, Vimeo ou MP4) <span class="normal-case text-neutral-400">(optionnel — sinon toile générative)</span>
+          </label>
+          <input id="artVideoUrl" type="url" placeholder="https://www.youtube.com/watch?v=... ou https://vimeo.com/..."
+            class="w-full px-4 py-2.5 rounded-xl bg-paper dark:bg-obsidian border border-neutral-200 dark:border-white/10 text-sm text-neutral-900 dark:text-ivory focus:outline-none focus:border-champagne" />
+        </div>
+
+        <div>
+          <label for="artNote" class="block text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400 mb-1.5">Note artistique *</label>
+          <textarea id="artNote" rows="3" required placeholder="Décrivez l'intention poétique, l'atmosphère et le regard porté sur cette création..."
+            class="w-full px-4 py-2.5 rounded-xl bg-paper dark:bg-obsidian border border-neutral-200 dark:border-white/10 text-sm text-neutral-900 dark:text-ivory focus:outline-none focus:border-champagne"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="artCamera" class="block text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400 mb-1.5">Mouvement caméra</label>
+            <input id="artCamera" type="text" placeholder="Travelling avant lent, 35mm"
+              class="w-full px-4 py-2 rounded-xl bg-paper dark:bg-obsidian border border-neutral-200 dark:border-white/10 text-xs text-neutral-900 dark:text-ivory focus:outline-none focus:border-champagne" />
+          </div>
+          <div>
+            <label for="artTools" class="block text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400 mb-1.5">Outils / Workflow</label>
+            <input id="artTools" type="text" placeholder="Image-to-Video, Runway / Veo"
+              class="w-full px-4 py-2 rounded-xl bg-paper dark:bg-obsidian border border-neutral-200 dark:border-white/10 text-xs text-neutral-900 dark:text-ivory focus:outline-none focus:border-champagne" />
+          </div>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-3">
+          <button id="cancelCuratorBtn" type="button" class="px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.15em] text-neutral-500 hover:text-neutral-900 dark:hover:text-ivory">
+            Annuler
+          </button>
+          <button type="submit" class="px-7 py-2.5 rounded-full bg-champagne text-obsidian font-medium text-xs uppercase tracking-[0.18em] hover:bg-champagneLight transition-colors">
+            Exposer l'œuvre
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast de notification discret -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-full bg-charcoal text-ivory border border-champagne/50 shadow-xl text-xs tracking-wide flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-champagne"></span>
+    <span id="toastMessage">Œuvre ajoutée à la galerie</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTERACTIF & MOTEUR GÉNÉRATIF ==================== -->
+  <script>
+    /**
+     * 1. CATALOGUE D'ŒUVRES PAR DÉFAUT (9 pièces dont 6 Chefs-d'Œuvre Animés reconnaissables)
+     * Chaque œuvre possède un moteur de rendu génératif temps réel (60fps) sur Canvas.
+     */
+    const DEFAULT_ARTWORKS = [
+      {
+        id: 'art-vangogh',
+        title: 'La Nuit Étoilée en Mouvement',
+        inspiration: 'Hommage à Vincent van Gogh (1889)',
+        collection: "Chefs-d'Œuvre Animés",
+        year: '2026',
+        duration: '00:30',
+        durationSec: 30,
+        featured: true,
+        visualStyle: 'van-gogh-starry',
+        soundProfile: { base: 110, fifth: 164.81, type: 'sine' },
+        palette: ['#09132B', '#1D4ED8', '#FACC15', '#38BDF8'],
+        note: 'Les volutes célestes bleu cobalt et outremer s’animent d’un courant continu, faisant vibrer les halos dorés des onze étoiles et du croissant lunaire. Au premier plan, le grand cyprès ondule comme une flamme sombre au-dessus du village endormi de Saint-Rémy.',
+        direction: 'Respect de la touche impasto tourbillonnante et du contraste complémentaire bleu de Prusse / jaune de chrome.',
+        camera: 'Plan fixe contemplatif avec flux vectoriel continu dans la voûte céleste.',
+        tools: 'Analyse de flux pictural + Synthèse de mouvement impasto 60fps'
+      },
+      {
+        id: 'art-hokusai',
+        title: 'La Grande Vague de Kanagawa Vivante',
+        inspiration: 'Hommage à Katsushika Hokusai (1831)',
+        collection: "Chefs-d'Œuvre Animés",
+        year: '2026',
+        duration: '00:28',
+        durationSec: 28,
+        featured: false,
+        visualStyle: 'hokusai-wave',
+        soundProfile: { base: 98, fifth: 146.83, type: 'triangle' },
+        palette: ['#F3EAD8', '#10316B', '#2B6CB0', '#FFFFFF'],
+        note: 'La crête monumentale bleu de Prusse se cabre et déploie ses griffes d’écume blanche en un mouvement perpétuel. Les trois embarcations épousent la houle tandis que le Mont Fuji demeure immobile et serein à l’horizon sur fond de papier washi.',
+        direction: 'Esthétique estampe japonaise Ukiyo-e, aplats de bleu indigo et contours encrés.',
+        camera: 'Respiration cyclique de la houle et tangage synchronisé des esquifs.',
+        tools: 'Décomposition par plans Ukiyo-e + Cinématique des fluides'
+      },
+      {
+        id: 'art-monet',
+        title: 'Les Nymphéas & Reflets d’Eau',
+        inspiration: 'Hommage à Claude Monet (1916)',
+        collection: "Chefs-d'Œuvre Animés",
+        year: '2026',
+        duration: '00:34',
+        durationSec: 34,
+        featured: false,
+        visualStyle: 'monet-lilies',
+        soundProfile: { base: 130.81, fifth: 196.0, type: 'sine' },
+        palette: ['#1E3A5F', '#4B7B9D', '#E8A5B8', '#8FBC8F'],
+        note: 'À Giverny, la surface du bassin frémit sous une brise légère. Les touches pastel reflétant les nuages et les saules pleureurs se fondent les unes dans les autres tandis que les corolles de nénuphars dérivent imperceptiblement.',
+        direction: 'Impressionnisme lumineux, dissolution des contours et harmonie mauve-vert d’eau.',
+        camera: 'Plongée douce sans ligne d’horizon, immersion totale dans le miroir aquatique.',
+        tools: 'Diffusion impressionniste + Ondulation harmonique de surface'
+      },
+      {
+        id: 'art-kandinsky',
+        title: 'Composition VIII en Cinétique',
+        inspiration: 'Hommage à Wassily Kandinsky (1923)',
+        collection: "Chefs-d'Œuvre Animés",
+        year: '2026',
+        duration: '00:25',
+        durationSec: 25,
+        featured: false,
+        visualStyle: 'kandinsky-comp8',
+        soundProfile: { base: 146.83, fifth: 220.0, type: 'triangle' },
+        palette: ['#F2E8D5', '#D9381E', '#1D4E89', '#E6B800'],
+        note: 'Sur un fond parchemin chaleureux, cercles concentriques polychromes, triangles aigus, damiers et arcs noirs entrent en résonance musicale. Chaque forme géométrique vibre selon son propre tempo comme un instrument d’orchestre.',
+        direction: 'Abstraction géométrique du Bauhaus, synesthésie entre couleur et timbre musical.',
+        camera: 'Plan frontal millimétré avec micro-oscillations orbitales.',
+        tools: 'Chorégraphie vectorielle + Résonance géométrique'
+      },
+      {
+        id: 'art-dali',
+        title: 'La Persistance du Temps Liquide',
+        inspiration: 'Hommage à Salvador Dalí (1931)',
+        collection: "Chefs-d'Œuvre Animés",
+        year: '2026',
+        duration: '00:32',
+        durationSec: 32,
+        featured: false,
+        visualStyle: 'dali-time',
+        soundProfile: { base: 82.41, fifth: 123.47, type: 'sine' },
+        palette: ['#1B263B', '#E09F3E', '#9E2A2B', '#A8DADC'],
+        note: 'Sous la lumière crépusculaire dorée des falaises de Cadaqués, les montres molles s’étirent et ondulent avec la lenteur d’un songe. Le temps cesse d’être mécanique pour devenir une matière fluide et silencieuse.',
+        direction: 'Surréalisme onirique, horizon limpide et ombres portées longues.',
+        camera: 'Plan fixe hypnotique accompagné du balancement lent d’un pendule.',
+        tools: 'Déformation topologique douce + Éclairage crépusculaire IA'
+      },
+      {
+        id: 'art-afremov',
+        title: 'Promenade Nocturne au Couteau',
+        inspiration: 'Style peinture au couteau façon Leonid Afremov',
+        collection: 'Peinture en Mouvement',
+        year: '2026',
+        duration: '00:26',
+        durationSec: 26,
+        featured: false,
+        visualStyle: 'afremov-autumn',
+        soundProfile: { base: 110, fifth: 164.81, type: 'sine' },
+        palette: ['#121629', '#FF7B00', '#FFD166', '#06D6A0'],
+        note: 'Une allée bordée de réverbères orangés après l’averse d’automne. Les pavés mouillés réfléchissent en touches épaisses et incandescentes l’or, le turquoise et le vermillon des feuillages qui tourbillonnent dans l’air frais.',
+        direction: 'Empâtement vibrant au couteau à palette, saturation émotionnelle.',
+        camera: 'Travelling avant lent au cœur de l’allée lumineuse.',
+        tools: 'Keyframe Pictural + Animation de reflets et particules'
+      },
+      {
+        id: 'art-cathedral',
+        title: 'Cathédrale de Lumière Impossible',
+        inspiration: 'Architecture Sacrée & Surréalisme',
+        collection: 'Architectures Oniriques',
+        year: '2026',
+        duration: '00:30',
+        durationSec: 30,
+        featured: false,
+        visualStyle: 'dream-arch',
+        soundProfile: { base: 98, fifth: 146.83, type: 'sine' },
+        palette: ['#131722', '#D4AF37', '#3E6B89', '#EAE2D3'],
+        note: 'Des arches monumentales de pierre claire et de laiton s’élèvent dans une brume dorée matinée de silence. Les rayons zénithaux traversent la nef dans une respiration lente et solennelle.',
+        direction: 'Brutalisme poétique et géométrie sacrée.',
+        camera: 'Travelling vertical ascendant lent, focale 28mm anamorphique.',
+        tools: 'Synthèse Architecturale + Interpolation de lumière'
+      },
+      {
+        id: 'art-nebula',
+        title: 'Nébuleuse Cinématographique',
+        inspiration: 'Poème Visuel & Espace Profond',
+        collection: 'Fictions & Cinéma',
+        year: '2026',
+        duration: '00:40',
+        durationSec: 40,
+        featured: false,
+        visualStyle: 'cinema-nebula',
+        soundProfile: { base: 73.42, fifth: 110.0, type: 'sine' },
+        palette: ['#07090F', '#D4AF37', '#3B429F', '#9FB3C8'],
+        note: 'À travers le hublot d’un observatoire solitaire, des voiles de poussière stellaire ambrée et indigo dérivent au ralenti. Un fragment de science-fiction contemplative sur l’immensité.',
+        direction: 'Esthétique pellicule 70mm anamorphique, clair-obscur spatial.',
+        camera: 'Panoramique orbital très lent avec reflets anamorphiques dorés.',
+        tools: 'Storyboard narratif + Génération vidéo cinématique 60fps'
+      },
+      {
+        id: 'art-glass-garden',
+        title: 'Jardin de Verre Surréaliste',
+        inspiration: 'Architecture Botanique & Onirisme',
+        collection: 'Architectures Oniriques',
+        year: '2025',
+        duration: '00:28',
+        durationSec: 28,
+        featured: false,
+        visualStyle: 'glass-garden',
+        soundProfile: { base: 130.81, fifth: 196.0, type: 'triangle' },
+        palette: ['#0C1821', '#D4AF37', '#2A9D8F', '#E9C46A'],
+        note: 'Une serre de verre et d’or suspendue au-dessus des nuages abrite des structures cristallines lumineuses qui s’ouvrent au rythme de l’aube.',
+        direction: 'Art nouveau revisité et transparence cristalline.',
+        camera: 'Travelling circulaire autour de la coupole centrale.',
+        tools: 'Modélisation spatiale par prompt + Diffusion vidéo'
+      }
+    ];
+
+    const STORAGE_KEY = 'ia_motion_gallery_artworks_v2';
+
+    // État global de l'application
+    let artworks = [];
+    let currentCollection = 'Toutes les œuvres';
+    let searchQuery = '';
+    let activeLightboxIndex = 0;
+    let filteredArtworks = [];
+    let cardAnimationFrame = null;
+
+    // État du lecteur Lightbox
+    let lbIsPlaying = true;
+    let lbStartTime = performance.now();
+    let lbElapsedPaused = 0;
+    let lbAnimationFrame = null;
+    let isContemplationMode = false;
+    let audioCtx = null;
+    let ambientGain = null;
+    let osc1Node = null;
+    let osc2Node = null;
+    let isSoundActive = false;
+
+    /**
+     * 2. INITIALISATION ET PERSISTANCE LOCALSTORAGE
+     */
+    function loadArtworks() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            artworks = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Lecture localStorage impossible, chargement par défaut.', e);
+      }
+      artworks = [...DEFAULT_ARTWORKS];
+    }
+
+    function saveArtworks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(artworks));
+      } catch (e) {
+        console.warn('Sauvegarde localStorage impossible.', e);
+      }
+    }
+
+    /**
+     * 3. GESTION DU THÈME SOMBRE / CLAIR
+     */
+    function initTheme() {
+      const htmlEl = document.documentElement;
+      const savedTheme = localStorage.getItem('ia_motion_theme');
+      if (savedTheme === 'light') {
+        htmlEl.classList.remove('dark');
+      } else {
+        htmlEl.classList.add('dark'); // Mode sombre par défaut
+      }
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        const isDark = htmlEl.classList.contains('dark');
+        localStorage.setItem('ia_motion_theme', isDark ? 'dark' : 'light');
+      });
+    }
+
+    /**
+     * 4. MOTEUR DE CHEFS-D'ŒUVRE & TOILES GÉNÉRATIVES ANIMÉS EN TEMPS RÉEL (60 FPS)
+     * Dessine chaque tableau célèbre en mouvement fluide (Van Gogh, Hokusai, Monet,
+     * Kandinsky, Dalí, Afremov, Architectures & Cinéma).
+     */
+    function renderGenerativeFrame(ctx, width, height, timeSec, artwork, isHero = false) {
+      const style = artwork ? artwork.visualStyle : 'hero';
+      const palette = artwork ? artwork.palette : ['#0B0B0E', '#162447', '#D4AF37', '#1F4068'];
+
+      ctx.save();
+
+      // --- 0. ARRIÈRE-PLAN HERO ---
+      if (style === 'hero') {
+        const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+        bgGrad.addColorStop(0, '#0B0B0E');
+        bgGrad.addColorStop(1, '#151B2B');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath();
+          const yBase = height * (0.25 + i * 0.12);
+          ctx.moveTo(0, height);
+          for (let x = 0; x <= width; x += 24) {
+            const wave = Math.sin(x * 0.003 + timeSec * 0.45 + i * 1.1) * 45
+                       + Math.cos(x * 0.007 - timeSec * 0.3 + i) * 25;
+            ctx.lineTo(x, yBase + wave);
+          }
+          ctx.lineTo(width, height);
+          ctx.closePath();
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(212, 175, 55, 0.055)' : 'rgba(30, 58, 95, 0.14)';
+          ctx.fill();
+        }
+        ctx.restore();
+        return;
+      }
+
+      // --- 1. VAN GOGH : LA NUIT ÉTOILÉE EN MOUVEMENT ---
+      if (style === 'van-gogh-starry') {
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
+        skyGrad.addColorStop(0, '#081229');
+        skyGrad.addColorStop(0.55, '#13316C');
+        skyGrad.addColorStop(1, '#1E4D8C');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Tourbillons célestes impasto au centre
+        const swirlCenters = [
+          { cx: width * 0.46, cy: height * 0.36, rMax: width * 0.24, dir: 1 },
+          { cx: width * 0.68, cy: height * 0.43, rMax: width * 0.14, dir: -1 }
+        ];
+
+        swirlCenters.forEach((swirl, sIdx) => {
+          const rings = 7;
+          for (let r = 1; r <= rings; r++) {
+            const radius = (swirl.rMax / rings) * r;
+            const dashes = 14 + r * 4;
+            for (let d = 0; d < dashes; d++) {
+              const angle = (d / dashes) * Math.PI * 2 + timeSec * 0.55 * swirl.dir * (1.2 - r * 0.08) + sIdx;
+              const px = swirl.cx + Math.cos(angle) * radius;
+              const py = swirl.cy + Math.sin(angle) * radius * 0.72;
+              ctx.save();
+              ctx.translate(px, py);
+              ctx.rotate(angle + Math.PI / 2);
+              ctx.fillStyle = (r + d) % 3 === 0 ? '#60A5FA' : ((r + d) % 2 === 0 ? '#1D4ED8' : '#93C5FD');
+              ctx.globalAlpha = 0.78;
+              ctx.beginPath();
+              ctx.roundRect(-width * 0.018, -height * 0.006, width * 0.036, height * 0.012, 3);
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+        });
+
+        // Coups de pinceau horizontaux ondulants dans le ciel
+        for (let i = 0; i < 42; i++) {
+          const bx = ((i * 97 + timeSec * 28) % (width + 60)) - 30;
+          const by = ((i * 53) % (height * 0.68));
+          const waveAngle = Math.sin(bx * 0.01 + timeSec * 0.8) * 0.28;
+          ctx.save();
+          ctx.translate(bx, by);
+          ctx.rotate(waveAngle);
+          ctx.fillStyle = i % 3 === 0 ? '#3B82F6' : '#1E3A8A';
+          ctx.globalAlpha = 0.55;
+          ctx.fillRect(-16, -3, 32, 6);
+          ctx.restore();
+        }
+
+        // Étoiles pulsantes avec halos dorés tournoyants
+        const stars = [
+          { x: width * 0.16, y: height * 0.20, r: width * 0.028 },
+          { x: width * 0.31, y: height * 0.15, r: width * 0.022 },
+          { x: width * 0.56, y: height * 0.14, r: width * 0.025 },
+          { x: width * 0.26, y: height * 0.44, r: width * 0.020 },
+          { x: width * 0.73, y: height * 0.22, r: width * 0.024 }
+        ];
+
+        stars.forEach((st, idx) => {
+          const pulse = 1 + Math.sin(timeSec * 2.4 + idx) * 0.16;
+          const halo = ctx.createRadialGradient(st.x, st.y, 1, st.x, st.y, st.r * 2.2 * pulse);
+          halo.addColorStop(0, '#FEF08A');
+          halo.addColorStop(0.45, 'rgba(250, 204, 21, 0.55)');
+          halo.addColorStop(1, 'transparent');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r * 2.2 * pulse, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Couronne de touches jaunes autour de chaque étoile
+          for (let k = 0; k < 8; k++) {
+            const a = (k / 8) * Math.PI * 2 + timeSec * 0.9;
+            ctx.fillStyle = '#FDE047';
+            ctx.beginPath();
+            ctx.arc(st.x + Math.cos(a) * st.r * 1.15, st.y + Math.sin(a) * st.r * 1.15, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+
+        // Lune croissante rayonnante en haut à droite
+        const moonX = width * 0.86;
+        const moonY = height * 0.19;
+        const moonR = width * 0.052;
+        const moonHalo = ctx.createRadialGradient(moonX, moonY, moonR * 0.4, moonX, moonY, moonR * 2.4);
+        moonHalo.addColorStop(0, 'rgba(253, 224, 71, 0.85)');
+        moonHalo.addColorStop(0.5, 'rgba(245, 158, 11, 0.35)');
+        moonHalo.addColorStop(1, 'transparent');
+        ctx.fillStyle = moonHalo;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FACC15';
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#13316C';
+        ctx.beginPath();
+        ctx.arc(moonX - moonR * 0.36, moonY - moonR * 0.15, moonR * 0.82, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Collines bleues ondoyantes & village scintillant
+        ctx.fillStyle = '#0A1628';
+        ctx.beginPath();
+        ctx.moveTo(0, height * 0.72);
+        ctx.quadraticCurveTo(width * 0.35, height * 0.63, width * 0.68, height * 0.71);
+        ctx.quadraticCurveTo(width * 0.85, height * 0.75, width, height * 0.68);
+        ctx.lineTo(width, height);
+        ctx.lineTo(0, height);
+        ctx.closePath();
+        ctx.fill();
+
+        // Fenêtres éclairées du village & flèche de l'église
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath();
+        ctx.moveTo(width * 0.62, height * 0.76);
+        ctx.lineTo(width * 0.635, height * 0.58);
+        ctx.lineTo(width * 0.65, height * 0.76);
+        ctx.closePath();
+        ctx.fill();
+
+        for (let v = 0; v < 14; v++) {
+          const vx = width * (0.36 + v * 0.042);
+          const vy = height * (0.76 + (v % 3) * 0.035);
+          ctx.fillStyle = Math.sin(timeSec * 3 + v * 1.7) > 0 ? '#FDE047' : '#F59E0B';
+          ctx.fillRect(vx, vy, 5, 4);
+        }
+
+        // Grand cyprès ondulant au premier plan gauche
+        const sway = Math.sin(timeSec * 1.35) * (width * 0.018);
+        ctx.fillStyle = '#060D17';
+        ctx.beginPath();
+        ctx.moveTo(width * 0.11, height);
+        ctx.bezierCurveTo(
+          width * 0.09, height * 0.65,
+          width * 0.13 + sway * 0.6, height * 0.35,
+          width * 0.18 + sway, height * 0.14
+        );
+        ctx.bezierCurveTo(
+          width * 0.22 + sway * 0.7, height * 0.36,
+          width * 0.25, height * 0.68,
+          width * 0.24, height
+        );
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+        return;
+      }
+
+      // --- 2. HOKUSAI : LA GRANDE VAGUE DE KANAGAWA VIVANTE ---
+      if (style === 'hokusai-wave') {
+        // Fond papier washi vieilli
+        const washiGrad = ctx.createLinearGradient(0, 0, 0, height);
+        washiGrad.addColorStop(0, '#EFE4CE');
+        washiGrad.addColorStop(0.65, '#E3D2B4');
+        washiGrad.addColorStop(1, '#CBD5E1');
+        ctx.fillStyle = washiGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Mont Fuji serein à l'horizon droit
+        const fujiX = width * 0.74;
+        const fujiBaseY = height * 0.76;
+        const fujiTopY = height * 0.54;
+        ctx.fillStyle = '#1E3A5F';
+        ctx.beginPath();
+        ctx.moveTo(fujiX - width * 0.18, fujiBaseY);
+        ctx.quadraticCurveTo(fujiX - width * 0.06, height * 0.66, fujiX - width * 0.02, fujiTopY);
+        ctx.lineTo(fujiX + width * 0.02, fujiTopY);
+        ctx.quadraticCurveTo(fujiX + width * 0.06, height * 0.66, fujiX + width * 0.19, fujiBaseY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Neige au sommet du Mont Fuji
+        ctx.fillStyle = '#FAF8F5';
+        ctx.beginPath();
+        ctx.moveTo(fujiX - width * 0.02, fujiTopY);
+        ctx.lineTo(fujiX + width * 0.02, fujiTopY);
+        ctx.lineTo(fujiX + width * 0.055, fujiTopY + height * 0.075);
+        ctx.lineTo(fujiX + width * 0.02, fujiTopY + height * 0.055);
+        ctx.lineTo(fujiX, fujiTopY + height * 0.08);
+        ctx.lineTo(fujiX - width * 0.025, fujiTopY + height * 0.055);
+        ctx.lineTo(fujiX - width * 0.05, fujiTopY + height * 0.075);
+        ctx.closePath();
+        ctx.fill();
+
+        // Houle arrière bleu indigo animée
+        const heave = Math.sin(timeSec * 1.4) * (height * 0.028);
+        const surge = Math.cos(timeSec * 1.1) * (width * 0.02);
+
+        ctx.fillStyle = '#1D4E89';
+        ctx.beginPath();
+        ctx.moveTo(0, height * 0.72 + heave * 0.5);
+        ctx.quadraticCurveTo(width * 0.45, height * 0.85, width, height * 0.68 - heave * 0.5);
+        ctx.lineTo(width, height);
+        ctx.lineTo(0, height);
+        ctx.closePath();
+        ctx.fill();
+
+        // La Grande Vague majestueuse à gauche (courbe Ukiyo-e dynamique)
+        ctx.fillStyle = '#0F2C59';
+        ctx.beginPath();
+        ctx.moveTo(0, height * 0.34 + heave);
+        ctx.bezierCurveTo(
+          width * 0.22, height * 0.14 + heave,
+          width * 0.48 + surge, height * 0.12 + heave,
+          width * 0.56 + surge, height * 0.34 + heave
+        );
+        ctx.bezierCurveTo(
+          width * 0.42 + surge, height * 0.30 + heave,
+          width * 0.34, height * 0.52,
+          width * 0.58, height * 0.76
+        );
+        ctx.lineTo(width, height * 0.82);
+        ctx.lineTo(width, height);
+        ctx.lineTo(0, height);
+        ctx.closePath();
+        ctx.fill();
+
+        // Stries intérieures bleu clair de la vague
+        ctx.strokeStyle = '#60A5FA';
+        ctx.lineWidth = 2;
+        for (let s = 0; s < 5; s++) {
+          ctx.beginPath();
+          ctx.moveTo(width * (0.04 + s * 0.05), height * (0.45 + s * 0.07) + heave * 0.6);
+          ctx.quadraticCurveTo(
+            width * (0.24 + s * 0.03),
+            height * (0.25 + s * 0.05) + heave,
+            width * (0.46 + s * 0.02) + surge,
+            height * (0.31 + s * 0.04) + heave
+          );
+          ctx.stroke();
+        }
+
+        // Griffes d'écume blanche fractales en mouvement au sommet de la vague
+        ctx.fillStyle = '#FFFFFF';
+        for (let c = 0; c < 11; c++) {
+          const angle = -0.55 + c * 0.14 + Math.sin(timeSec * 2 + c) * 0.06;
+          const dist = width * (0.055 + (c % 3) * 0.018);
+          const tipX = width * 0.52 + surge + Math.cos(angle) * dist;
+          const tipY = height * 0.27 + heave + Math.sin(angle) * dist;
+          ctx.beginPath();
+          ctx.arc(tipX, tipY, 4.5 + (c % 3) * 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Gouttelettes d'écume projetées dans l'air
+        for (let d = 0; d < 18; d++) {
+          const dx = width * 0.54 + surge + ((d * 23 + timeSec * 45) % (width * 0.25));
+          const dy = height * 0.22 + heave + Math.sin(timeSec * 2.5 + d) * 28 + (d % 4) * 9;
+          ctx.beginPath();
+          ctx.arc(dx, dy, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Barque de pêcheurs tanguant sur la vague avant
+        const boatX = width * 0.30;
+        const boatY = height * 0.72 - heave * 0.6;
+        ctx.save();
+        ctx.translate(boatX, boatY);
+        ctx.rotate(Math.sin(timeSec * 1.4) * 0.14 - 0.15);
+        ctx.fillStyle = '#D97706';
+        ctx.beginPath();
+        ctx.moveTo(-width * 0.09, 0);
+        ctx.quadraticCurveTo(0, height * 0.045, width * 0.10, -height * 0.015);
+        ctx.quadraticCurveTo(0, height * 0.018, -width * 0.09, 0);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.restore();
+        return;
+      }
+
+      // --- 3. MONET : LES NYMPHÉAS & REFLETS D'EAU ---
+      if (style === 'monet-lilies') {
+        const pondGrad = ctx.createLinearGradient(0, 0, width, height);
+        pondGrad.addColorStop(0, '#1D3557');
+        pondGrad.addColorStop(0.5, '#3A6B88');
+        pondGrad.addColorStop(1, '#2B5876');
+        ctx.fillStyle = pondGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Reflets impressionnistes pastel (nuages mauves, ciel bleu pâle, saules verts)
+        const reflectionColors = ['#8ECAE6', '#B8C0FF', '#A3B18A', '#CDB4DB', '#588157'];
+        for (let i = 0; i < 65; i++) {
+          const rx = ((i * 83) % width) + Math.sin(timeSec * 0.9 + i) * 14;
+          const ry = ((i * 47) % height) + Math.cos(timeSec * 0.7 + i) * 4;
+          const rw = 26 + (i % 4) * 14;
+          const rh = 4 + (i % 3) * 2;
+          ctx.fillStyle = reflectionColors[i % reflectionColors.length];
+          ctx.globalAlpha = 0.26 + Math.sin(timeSec + i) * 0.08;
+          ctx.beginPath();
+          ctx.ellipse(rx, ry, rw, rh, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalAlpha = 1;
+
+        // Nénuphars et fleurs de lotus dérivant lentement
+        const lilies = [
+          { x: 0.22, y: 0.34, s: 1.0, flower: '#F472B6' },
+          { x: 0.48, y: 0.26, s: 0.85, flower: '#FBCFE8' },
+          { x: 0.74, y: 0.38, s: 1.1, flower: '#F9A8D4' },
+          { x: 0.34, y: 0.68, s: 1.25, flower: '#FDF2F8' },
+          { x: 0.66, y: 0.72, s: 1.15, flower: '#F472B6' },
+          { x: 0.82, y: 0.62, s: 0.9, flower: '#FBCFE8' }
+        ];
+
+        lilies.forEach((lily, idx) => {
+          const lx = width * lily.x + Math.sin(timeSec * 0.45 + idx * 1.5) * 16;
+          const ly = height * lily.y + Math.cos(timeSec * 0.35 + idx) * 8;
+          const rad = width * 0.045 * lily.s;
+
+          // Feuille de nénuphar vert tendre échancrée
+          ctx.fillStyle = idx % 2 === 0 ? '#4D7C0F' : '#65A30D';
+          ctx.beginPath();
+          ctx.ellipse(lx, ly, rad, rad * 0.55, 0.2, 0.25, Math.PI * 1.85);
+          ctx.lineTo(lx, ly);
+          ctx.closePath();
+          ctx.fill();
+
+          // Fleur de lotus ouverte au centre
+          const fx = lx + rad * 0.25;
+          const fy = ly - rad * 0.1;
+          for (let p = 0; p < 6; p++) {
+            const pa = (p / 6) * Math.PI * 2 + timeSec * 0.2;
+            ctx.fillStyle = lily.flower;
+            ctx.beginPath();
+            ctx.ellipse(
+              fx + Math.cos(pa) * (rad * 0.22),
+              fy + Math.sin(pa) * (rad * 0.14),
+              rad * 0.22,
+              rad * 0.11,
+              pa,
+              0,
+              Math.PI * 2
+            );
+            ctx.fill();
+          }
+          ctx.fillStyle = '#FACC15';
+          ctx.beginPath();
+          ctx.arc(fx, fy, rad * 0.1, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.restore();
+        return;
+      }
+
+      // --- 4. KANDINSKY : COMPOSITION VIII EN CINÉTIQUE ---
+      if (style === 'kandinsky-comp8') {
+        // Fond parchemin chaud lumineux
+        ctx.fillStyle = '#F3E9D2';
+        ctx.fillRect(0, 0, width, height);
+
+        const osc = Math.sin(timeSec * 1.2);
+        const osc2 = Math.cos(timeSec * 0.9);
+
+        // Grand cercle noir et halo rose-jaune en haut à gauche (motif iconique de Composition VIII)
+        const mainX = width * 0.27 + osc * 6;
+        const mainY = height * 0.33 + osc2 * 5;
+        const mainR = Math.min(width, height) * 0.19;
+
+        ctx.fillStyle = 'rgba(236, 72, 153, 0.28)';
+        ctx.beginPath();
+        ctx.arc(mainX, mainY, mainR * 1.32, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#111827';
+        ctx.beginPath();
+        ctx.arc(mainX, mainY, mainR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#DC2626';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(mainX, mainY, mainR * 0.65, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#FACC15';
+        ctx.beginPath();
+        ctx.arc(mainX, mainY, mainR * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Grands triangles géométriques entrecroisés
+        ctx.fillStyle = 'rgba(29, 78, 216, 0.22)';
+        ctx.beginPath();
+        ctx.moveTo(width * 0.35, height * 0.85);
+        ctx.lineTo(width * 0.56 + osc * 8, height * 0.22);
+        ctx.lineTo(width * 0.76, height * 0.85);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = '#111827';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Lignes noires diagonales et arcs musicaux
+        ctx.beginPath();
+        ctx.moveTo(width * 0.12, height * 0.78);
+        ctx.lineTo(width * 0.88, height * 0.24);
+        ctx.moveTo(width * 0.18, height * 0.20);
+        ctx.lineTo(width * 0.82, height * 0.82);
+        ctx.stroke();
+
+        // Petits cercles satellites colorés en orbite harmonique
+        const satellites = [
+          { x: 0.65, y: 0.30, r: 0.055, c: '#DC2626', ring: '#1D4ED8' },
+          { x: 0.76, y: 0.54, r: 0.042, c: '#FACC15', ring: '#111827' },
+          { x: 0.52, y: 0.64, r: 0.048, c: '#059669', ring: '#F59E0B' },
+          { x: 0.84, y: 0.34, r: 0.032, c: '#2563EB', ring: '#DC2626' }
+        ];
+
+        satellites.forEach((sat, idx) => {
+          const sx = width * sat.x + Math.cos(timeSec * 1.4 + idx * 2) * 10;
+          const sy = height * sat.y + Math.sin(timeSec * 1.4 + idx * 2) * 10;
+          const sr = Math.min(width, height) * sat.r;
+          ctx.fillStyle = sat.c;
+          ctx.beginPath();
+          ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = sat.ring;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(sx, sy, sr * 1.45, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+
+        ctx.restore();
+        return;
+      }
+
+      // --- 5. DALÍ : LA PERSISTANCE DU TEMPS LIQUIDE ---
+      if (style === 'dali-time') {
+        // Ciel crépusculaire surréaliste
+        const sky = ctx.createLinearGradient(0, 0, 0, height * 0.62);
+        sky.addColorStop(0, '#0F172A');
+        sky.addColorStop(0.55, '#1E3A5F');
+        sky.addColorStop(1, '#F59E0B');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, width, height * 0.62);
+
+        // Falaises dorées de Cadaqués à droite
+        ctx.fillStyle = '#D97706';
+        ctx.beginPath();
+        ctx.moveTo(width * 0.64, height * 0.58);
+        ctx.lineTo(width * 0.78, height * 0.43);
+        ctx.lineTo(width * 0.92, height * 0.46);
+        ctx.lineTo(width, height * 0.42);
+        ctx.lineTo(width, height * 0.60);
+        ctx.closePath();
+        ctx.fill();
+
+        // Désert ombré au premier plan
+        const desert = ctx.createLinearGradient(0, height * 0.58, 0, height);
+        desert.addColorStop(0, '#92400E');
+        desert.addColorStop(1, '#291D12');
+        ctx.fillStyle = desert;
+        ctx.fillRect(0, height * 0.58, width, height * 0.42);
+
+        // Socle cubique à gauche
+        ctx.fillStyle = '#452715';
+        ctx.fillRect(width * 0.12, height * 0.48, width * 0.26, height * 0.36);
+        ctx.fillStyle = '#78350F';
+        ctx.fillRect(width * 0.12, height * 0.48, width * 0.26, height * 0.04);
+
+        // Montre molle qui fond sur le bord du socle
+        const melt = Math.sin(timeSec * 1.1) * 10;
+        const watchX = width * 0.30;
+        const watchY = height * 0.50;
+
+        ctx.save();
+        ctx.fillStyle = '#E2E8F0';
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(watchX - 38, watchY - 8);
+        ctx.bezierCurveTo(watchX + 10, watchY - 22, watchX + 46, watchY - 5, watchX + 42, watchY + 35 + melt);
+        ctx.bezierCurveTo(watchX + 38, watchY + 75 + melt, watchX - 18, watchY + 78 + melt, watchX - 24, watchY + 35 + melt);
+        ctx.bezierCurveTo(watchX - 26, watchY + 12, watchX - 50, watchY + 5, watchX - 38, watchY - 8);
+        ctx.fill();
+        ctx.stroke();
+
+        // Aiguilles souples de l'horloge
+        ctx.strokeStyle = '#1E293B';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(watchX + 6, watchY + 26 + melt * 0.5);
+        ctx.quadraticCurveTo(watchX + 18, watchY + 38 + melt * 0.7, watchX + 24, watchY + 52 + melt);
+        ctx.moveTo(watchX + 6, watchY + 26 + melt * 0.5);
+        ctx.lineTo(watchX - 12, watchY + 36 + melt * 0.6);
+        ctx.stroke();
+        ctx.restore();
+
+        // Seconde montre molle drapée sur une branche sèche à droite
+        const w2X = width * 0.58;
+        const w2Y = height * 0.36;
+        ctx.strokeStyle = '#5C3A21';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(width * 0.48, height * 0.66);
+        ctx.lineTo(width * 0.48, height * 0.34);
+        ctx.lineTo(width * 0.68, height * 0.34);
+        ctx.stroke();
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.strokeStyle = '#F59E0B';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(w2X, w2Y + 14 + melt * 0.6, 22, 34 + melt * 0.4, 0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.restore();
+        return;
+      }
+
+      // --- 6. AFREMOV : PROMENADE NOCTURNE AU COUTEAU ---
+      if (style === 'afremov-autumn') {
+        ctx.fillStyle = '#0D1321';
+        ctx.fillRect(0, 0, width, height);
+
+        const vanishX = width * 0.5;
+        const vanishY = height * 0.48;
+
+        // Ciel et feuillages multicolores au couteau
+        const autumnColors = ['#FF6B00', '#FFD166', '#EF476F', '#06D6A0', '#118AB2'];
+        for (let i = 0; i < 85; i++) {
+          const angle = (i / 85) * Math.PI * 2 + Math.sin(timeSec * 0.3 + i) * 0.05;
+          const dist = (width * 0.12) + ((i * 37) % (width * 0.42));
+          const px = vanishX + Math.cos(angle) * dist;
+          const py = vanishY + Math.sin(angle) * dist * 0.68;
+          if (py > vanishY + 12) continue;
+
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(angle + 0.5);
+          ctx.fillStyle = autumnColors[i % autumnColors.length];
+          ctx.globalAlpha = 0.75;
+          ctx.fillRect(-14, -5, 28, 10);
+          ctx.restore();
+        }
+
+        // Allée pavée mouillée avec reflets verticaux vibrants
+        ctx.fillStyle = '#141B2D';
+        ctx.beginPath();
+        ctx.moveTo(vanishX - 24, vanishY);
+        ctx.lineTo(vanishX + 24, vanishY);
+        ctx.lineTo(width, height);
+        ctx.lineTo(0, height);
+        ctx.closePath();
+        ctx.fill();
+
+        // Reflets multicolores verticaux sur les pavés mouillés
+        for (let r = 0; r < 60; r++) {
+          const ry = vanishY + ((r * 19 + timeSec * 22) % (height - vanishY));
+          const spread = ((ry - vanishY) / (height - vanishY)) * (width * 0.46);
+          const rx = vanishX + Math.sin(r * 2.3 + timeSec) * spread;
+          ctx.fillStyle = autumnColors[r % autumnColors.length];
+          ctx.globalAlpha = 0.55;
+          ctx.fillRect(rx - 12, ry, 24, 5);
+        }
+        ctx.globalAlpha = 1;
+
+        // Réverbères orangés alignés en perspective
+        const lamps = [0.22, 0.45, 0.78];
+        lamps.forEach((scale, idx) => {
+          const lx = vanishX - (width * 0.36) * scale;
+          const ly = vanishY + (height * 0.36) * scale;
+          const halo = ctx.createRadialGradient(lx, ly - 50 * scale, 2, lx, ly - 50 * scale, 65 * scale);
+          halo.addColorStop(0, '#FFFBEB');
+          halo.addColorStop(0.35, 'rgba(255, 140, 0, 0.75)');
+          halo.addColorStop(1, 'transparent');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(lx, ly - 50 * scale, 65 * scale, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = '#090D16';
+          ctx.lineWidth = 4 * scale + 1;
+          ctx.beginPath();
+          ctx.moveTo(lx, ly + 30 * scale);
+          ctx.lineTo(lx, ly - 48 * scale);
+          ctx.stroke();
+        });
+
+        ctx.restore();
+        return;
+      }
+
+      // --- 7. ARCHITECTURES ONIRIQUES & CINÉMA ---
+      const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+      bgGrad.addColorStop(0, palette[0]);
+      bgGrad.addColorStop(1, palette[3] || '#141419');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      if (style === 'dream-arch' || style === 'glass-garden') {
+        const centerX = width * 0.5;
+        const baseY = height * 0.88;
+        const drift = Math.sin(timeSec * 0.4) * 8;
+
+        const beam = ctx.createLinearGradient(centerX - 60, 0, centerX + 120, height);
+        beam.addColorStop(0, 'rgba(212, 175, 55, 0.34)');
+        beam.addColorStop(1, 'rgba(212, 175, 55, 0.0)');
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(centerX - 30 + drift, 0);
+        ctx.lineTo(centerX + 50 + drift, 0);
+        ctx.lineTo(centerX + 190, height);
+        ctx.lineTo(centerX - 140, height);
+        ctx.closePath();
+        ctx.fill();
+
+        for (let a = 4; a >= 1; a--) {
+          const radius = (width * 0.12) * a + Math.sin(timeSec * 0.5 + a) * 3;
+          ctx.strokeStyle = a === 1 ? palette[1] : 'rgba(244, 244, 246, 0.24)';
+          ctx.lineWidth = a === 1 ? 2.5 : 1.5;
+          ctx.beginPath();
+          ctx.arc(centerX, baseY - height * 0.25, radius, Math.PI, 0, false);
+          ctx.lineTo(centerX + radius, baseY);
+          ctx.moveTo(centerX - radius, baseY - height * 0.25);
+          ctx.lineTo(centerX - radius, baseY);
+          ctx.stroke();
+        }
+      } else {
+        // Nébuleuse Cinématographique
+        const horizonY = height * 0.55;
+        const sunGrad = ctx.createRadialGradient(width * 0.55, horizonY, 5, width * 0.55, horizonY, width * 0.48);
+        sunGrad.addColorStop(0, palette[1]);
+        sunGrad.addColorStop(0.45, 'rgba(59, 66, 159, 0.35)');
+        sunGrad.addColorStop(1, 'transparent');
+        ctx.fillStyle = sunGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.fillStyle = 'rgba(212, 175, 55, 0.28)';
+        ctx.fillRect(width * 0.1, horizonY - 1, width * 0.8, 2);
+
+        for (let p = 0; p < 45; p++) {
+          const px = ((p * 89 + timeSec * 18) % width);
+          const py = ((p * 53 + Math.sin(timeSec * 0.5 + p) * 12) % height);
+          ctx.fillStyle = p % 3 === 0 ? '#D4AF37' : '#FFFFFF';
+          ctx.globalAlpha = 0.2 + (p % 4) * 0.12;
+          ctx.beginPath();
+          ctx.arc(px, py, (p % 2) + 1.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    /**
+     * 5. ANIMATION DU CANVAS HERO + BOUCLE FLUIDE DES CARTES DE LA GALERIE
+     */
+    function initHeroCanvas() {
+      const canvas = document.getElementById('heroCanvas');
+      const ctx = canvas.getContext('2d');
+
+      function resizeHero() {
+        canvas.width = canvas.offsetWidth * Math.min(window.devicePixelRatio || 1, 2);
+        canvas.height = canvas.offsetHeight * Math.min(window.devicePixelRatio || 1, 2);
+      }
+      resizeHero();
+      window.addEventListener('resize', resizeHero);
+
+      function loop(now) {
+        renderGenerativeFrame(ctx, canvas.width, canvas.height, now * 0.001, null, true);
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    function startGalleryCardsAnimation() {
+      if (cardAnimationFrame) cancelAnimationFrame(cardAnimationFrame);
+
+      function animateCards(now) {
+        // Mettre en pause les miniatures si la Lightbox est ouverte pour économiser le GPU
+        const lbOpen = !document.getElementById('lightboxModal').classList.contains('hidden');
+        if (!lbOpen) {
+          const canvases = document.querySelectorAll('#galleryGrid canvas[data-art-id]');
+          const timeSec = now * 0.001;
+          canvases.forEach((canvas, idx) => {
+            const artId = canvas.getAttribute('data-art-id');
+            const art = artworks.find(a => a.id === artId);
+            if (art) {
+              const ctx = canvas.getContext('2d');
+              renderGenerativeFrame(ctx, canvas.width, canvas.height, timeSec + idx * 1.4, art, false);
+            }
+          });
+        }
+        cardAnimationFrame = requestAnimationFrame(animateCards);
+      }
+      cardAnimationFrame = requestAnimationFrame(animateCards);
+    }
+
+    /**
+     * 6. EXTRACTION URL EMBED (YOUTUBE / VIMEO) SI L'ARTISTE AJOUTE UN LIEN EXTERNE
+     */
+    function parseVideoEmbed(url) {
+      if (!url) return { type: 'generative' };
+      const trimmed = url.trim();
+
+      const ytMatch = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch && ytMatch[1]) {
+        return {
+          type: 'iframe',
+          src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0&modestbranding=1&loop=1&playlist=${ytMatch[1]}`
+        };
+      }
+
+      const vimeoMatch = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      if (vimeoMatch && vimeoMatch[1]) {
+        return {
+          type: 'iframe',
+          src: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1&loop=1&title=0&byline=0&portrait=0`
+        };
+      }
+
+      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(trimmed)) {
+        return { type: 'video', src: trimmed };
+      }
+
+      return { type: 'generative' };
+    }
+
+    /**
+     * 7. RENDU DES ONGLETS DE FILTRE & DE LA GRILLE DE GALERIE
+     */
+    function renderFilterTabs() {
+      const collections = [
+        'Toutes les œuvres',
+        "Chefs-d'Œuvre Animés",
+        'Peinture en Mouvement',
+        'Architectures Oniriques',
+        'Fictions & Cinéma'
+      ];
+
+      const container = document.getElementById('filterTabs');
+      container.innerHTML = '';
+
+      collections.forEach(col => {
+        const count = col === 'Toutes les œuvres'
+          ? artworks.length
+          : artworks.filter(a => a.collection === col).length;
+
+        const isActive = currentCollection === col;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        btn.className = isActive
+          ? 'px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-champagne text-obsidian shadow-md shadow-champagne/15 transition-all duration-300 flex items-center gap-2'
+          : 'px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-white dark:bg-charcoal text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-white/10 hover:border-champagne dark:hover:border-champagne transition-all duration-300 flex items-center gap-2';
+
+        btn.innerHTML = `
+          <span>${col}</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded-full ${isActive ? 'bg-obsidian/15 text-obsidian' : 'bg-neutral-100 dark:bg-white/10 text-neutral-500 dark:text-neutral-400'}">${count}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          currentCollection = col;
+          renderFilterTabs();
+          renderGallery();
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      filteredArtworks = artworks.filter(art => {
+        const matchCol = currentCollection === 'Toutes les œuvres' || art.collection === currentCollection;
+        const q = searchQuery.toLowerCase().trim();
+        const matchSearch = !q ||
+          art.title.toLowerCase().includes(q) ||
+          (art.inspiration && art.inspiration.toLowerCase().includes(q)) ||
+          art.collection.toLowerCase().includes(q) ||
+          art.note.toLowerCase().includes(q);
+        return matchCol && matchSearch;
+      });
+
+      grid.innerHTML = '';
+
+      if (filteredArtworks.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      filteredArtworks.forEach((art, idx) => {
+        const isFeaturedSpan = idx === 0 && currentCollection === 'Toutes les œuvres' && !searchQuery;
+
+        const card = document.createElement('article');
+        card.className = `art-card group relative rounded-2xl overflow-hidden bg-white dark:bg-charcoal border border-neutral-200/80 dark:border-white/[0.07] hover:border-champagne/60 dark:hover:border-champagne/50 shadow-sm hover:shadow-2xl hover:shadow-black/15 dark:hover:shadow-black/50 cursor-pointer flex flex-col ${isFeaturedSpan ? 'md:col-span-2' : ''}`;
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Visionner l'œuvre ${art.title}`);
+
+        card.innerHTML = `
+          <!-- Aperçu visuel animé en direct -->
+          <div class="relative w-full ${isFeaturedSpan ? 'aspect-[16/9]' : 'aspect-[4/3]'} overflow-hidden bg-obsidian">
+            <canvas data-art-id="${art.id}" class="art-card-canvas w-full h-full block"></canvas>
+            
+            <!-- Dégradé subtil -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500"></div>
+
+            <!-- Badge Collection & Durée -->
+            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.18em] bg-black/55 backdrop-blur-md text-ivory border border-white/10">
+                ${art.collection}
+              </span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-black/60 backdrop-blur-md text-champagneLight border border-champagne/30">
+                ${art.duration || '00:30'}
+              </span>
+            </div>
+
+            <!-- Bouton central au survol : Visionner l'œuvre -->
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+              <span class="px-5 py-2.5 rounded-full bg-champagne text-obsidian font-medium text-xs uppercase tracking-[0.18em] shadow-xl inline-flex items-center gap-2">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Visionner l'œuvre
+              </span>
+            </div>
+          </div>
+
+          <!-- Cartouche éditorial sous l'œuvre -->
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+            <div>
+              ${art.inspiration ? `<div class="text-[11px] font-serif italic text-champagne mb-1">${art.inspiration}</div>` : ''}
+              <div class="flex items-baseline justify-between gap-3 mb-2">
+                <h3 class="font-serif text-xl sm:text-2xl font-normal text-neutral-900 dark:text-ivory group-hover:text-champagne transition-colors">
+                  ${art.title}
+                </h3>
+                <span class="text-xs font-mono text-neutral-400 shrink-0">${art.year}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 font-light line-clamp-2 leading-relaxed">
+                ${art.note}
+              </p>
+            </div>
+          </div>
+        `;
+
+        const cardCanvas = card.querySelector('canvas');
+        cardCanvas.width = isFeaturedSpan ? 760 : 480;
+        cardCanvas.height = isFeaturedSpan ? 428 : 360;
+        const cardCtx = cardCanvas.getContext('2d');
+        renderGenerativeFrame(cardCtx, cardCanvas.width, cardCanvas.height, idx * 1.4, art, false);
+
+        card.addEventListener('click', () => openLightbox(idx));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(idx);
+          }
+        });
+
+        grid.appendChild(card);
+      });
+
+      startGalleryCardsAnimation();
+    }
+
+    /**
+     * 8. LECTEUR VIDÉO LIGHTBOX PLEIN ÉCRAN & AMBIANCE SONORE GÉNÉRATIVE
+     */
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = Math.floor(sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateAmbientFrequencies(art) {
+      if (!audioCtx || !osc1Node || !osc2Node) return;
+      const profile = (art && art.soundProfile) || { base: 110, fifth: 164.81, type: 'sine' };
+      osc1Node.type = profile.type || 'sine';
+      osc1Node.frequency.setTargetAtTime(profile.base, audioCtx.currentTime, 0.35);
+      osc2Node.frequency.setTargetAtTime(profile.fifth, audioCtx.currentTime, 0.35);
+    }
+
+    function toggleAmbientAudio() {
+      const soundOffIcon = document.getElementById('lbSoundOffIcon');
+      const soundOnIcon = document.getElementById('lbSoundOnIcon');
+      const soundLabel = document.getElementById('lbSoundLabel');
+      const htmlVideo = document.getElementById('lbHtmlVideo');
+      const currentArt = filteredArtworks[activeLightboxIndex];
+
+      if (!htmlVideo.classList.contains('hidden')) {
+        htmlVideo.muted = !htmlVideo.muted;
+        isSoundActive = !htmlVideo.muted;
+      } else {
+        if (!isSoundActive) {
+          try {
+            const profile = (currentArt && currentArt.soundProfile) || { base: 110, fifth: 164.81, type: 'sine' };
+            if (!audioCtx) {
+              audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+              osc1Node = audioCtx.createOscillator();
+              osc2Node = audioCtx.createOscillator();
+              ambientGain = audioCtx.createGain();
+              osc1Node.type = profile.type || 'sine';
+              osc2Node.type = 'sine';
+              osc1Node.frequency.setValueAtTime(profile.base, audioCtx.currentTime);
+              osc2Node.frequency.setValueAtTime(profile.fifth, audioCtx.currentTime);
+              ambientGain.gain.setValueAtTime(0.028, audioCtx.currentTime);
+              osc1Node.connect(ambientGain);
+              osc2Node.connect(ambientGain);
+              ambientGain.connect(audioCtx.destination);
+              osc1Node.start();
+              osc2Node.start();
+            } else {
+              if (audioCtx.state === 'suspended') audioCtx.resume();
+              updateAmbientFrequencies(currentArt);
+            }
+            if (ambientGain) ambientGain.gain.setTargetAtTime(0.028, audioCtx.currentTime, 0.3);
+            isSoundActive = true;
+          } catch (e) {
+            isSoundActive = false;
+          }
+        } else {
+          if (ambientGain && audioCtx) {
+            ambientGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+          }
+          isSoundActive = false;
+        }
+      }
+
+      if (isSoundActive) {
+        soundOffIcon.classList.add('hidden');
+        soundOnIcon.classList.remove('hidden');
+        soundLabel.textContent = 'Ambiance active';
+      } else {
+        soundOffIcon.classList.remove('hidden');
+        soundOnIcon.classList.add('hidden');
+        soundLabel.textContent = 'Son coupé';
+      }
+    }
+
+    function stopLightboxPlayback() {
+      if (lbAnimationFrame) {
+        cancelAnimationFrame(lbAnimationFrame);
+        lbAnimationFrame = null;
+      }
+      const htmlVideo = document.getElementById('lbHtmlVideo');
+      htmlVideo.pause();
+      htmlVideo.src = '';
+      const iframeVideo = document.getElementById('lbIframeVideo');
+      iframeVideo.src = '';
+    }
+
+    function setContemplationMode(active) {
+      isContemplationMode = active;
+      const editorialPanel = document.getElementById('lbEditorialPanel');
+      const mediaContainer = document.getElementById('lbMediaContainer');
+      const label = document.getElementById('lbContemplationLabel');
+      const chromeEls = document.querySelectorAll('.lb-ui-chrome');
+
+      if (isContemplationMode) {
+        editorialPanel.classList.add('hidden');
+        mediaContainer.classList.remove('lg:w-[65%]');
+        mediaContainer.classList.add('w-full', 'lg:h-[84vh]');
+        label.textContent = 'Afficher cartouche';
+        chromeEls.forEach(el => el.classList.add('opacity-0', 'pointer-events-none'));
+      } else {
+        editorialPanel.classList.remove('hidden');
+        mediaContainer.classList.add('lg:w-[65%]');
+        mediaContainer.classList.remove('lg:h-[84vh]');
+        label.textContent = 'Contemplation';
+        chromeEls.forEach(el => el.classList.remove('opacity-0', 'pointer-events-none'));
+      }
+    }
+
+    function openLightbox(index) {
+      if (!filteredArtworks.length) return;
+      activeLightboxIndex = (index + filteredArtworks.length) % filteredArtworks.length;
+      const art = filteredArtworks[activeLightboxIndex];
+
+      stopLightboxPlayback();
+      if (isSoundActive) updateAmbientFrequencies(art);
+
+      // Remplir le panneau éditorial
+      document.getElementById('lbCollection').textContent = art.collection;
+      document.getElementById('lbYear').textContent = art.year;
+      const inspEl = document.getElementById('lbInspiration');
+      if (art.inspiration) {
+        inspEl.textContent = art.inspiration;
+        inspEl.classList.remove('hidden');
+      } else {
+        inspEl.classList.add('hidden');
+      }
+      document.getElementById('lbTitle').textContent = art.title;
+      document.getElementById('lbNote').textContent = art.note;
+      document.getElementById('lbDirection').textContent = art.direction || 'Direction artistique personnelle';
+      document.getElementById('lbCamera').textContent = art.camera || 'Mouvement lent contemplatif';
+      document.getElementById('lbTools').textContent = art.tools || 'Pipeline vidéo IA';
+      document.getElementById('lbCounter').textContent = `${activeLightboxIndex + 1} / ${filteredArtworks.length}`;
+
+      document.getElementById('workflowPanel').classList.add('hidden');
+      document.getElementById('toggleWorkflowBtn').setAttribute('aria-expanded', 'false');
+      document.getElementById('workflowChevron').style.transform = 'rotate(0deg)';
+
+      const canvas = document.getElementById('lbArtCanvas');
+      const htmlVideo = document.getElementById('lbHtmlVideo');
+      const iframeVideo = document.getElementById('lbIframeVideo');
+      const customControls = document.getElementById('lbCustomControls');
+
+      const media = parseVideoEmbed(art.videoUrl);
+
+      if (media.type === 'iframe') {
+        canvas.classList.add('hidden');
+        htmlVideo.classList.add('hidden');
+        customControls.classList.add('hidden');
+        iframeVideo.classList.remove('hidden');
+        iframeVideo.src = media.src;
+      } else if (media.type === 'video') {
+        canvas.classList.add('hidden');
+        iframeVideo.classList.add('hidden');
+        htmlVideo.classList.remove('hidden');
+        customControls.classList.remove('hidden');
+        htmlVideo.src = media.src;
+        htmlVideo.muted = true;
+        htmlVideo.play().catch(() => {});
+        lbIsPlaying = true;
+        updatePlayPauseIcons();
+
+        htmlVideo.ontimeupdate = () => {
+          if (htmlVideo.duration) {
+            const pct = (htmlVideo.currentTime / htmlVideo.duration) * 100;
+            document.getElementById('lbProgressFill').style.width = `${pct}%`;
+            document.getElementById('lbTimeDisplay').textContent =
+              `${formatTime(htmlVideo.currentTime)} / ${formatTime(htmlVideo.duration)}`;
+          }
+        };
+      } else {
+        iframeVideo.classList.add('hidden');
+        htmlVideo.classList.add('hidden');
+        canvas.classList.remove('hidden');
+        customControls.classList.remove('hidden');
+
+        canvas.width = 1280;
+        canvas.height = 720;
+        const ctx = canvas.getContext('2d');
+        const totalDuration = art.durationSec || 30;
+
+        lbIsPlaying = true;
+        lbElapsedPaused = 0;
+        lbStartTime = performance.now();
+        updatePlayPauseIcons();
+
+        function animateLightboxCanvas(now) {
+          if (lbIsPlaying) {
+            const elapsed = (now - lbStartTime) / 1000 + lbElapsedPaused;
+            const loopTime = elapsed % totalDuration;
+            renderGenerativeFrame(ctx, canvas.width, canvas.height, elapsed, art, false);
+
+            const pct = (loopTime / totalDuration) * 100;
+            document.getElementById('lbProgressFill').style.width = `${pct}%`;
+            document.getElementById('lbTimeDisplay').textContent =
+              `${formatTime(loopTime)} / ${formatTime(totalDuration)}`;
+          }
+          lbAnimationFrame = requestAnimationFrame(animateLightboxCanvas);
+        }
+        lbAnimationFrame = requestAnimationFrame(animateLightboxCanvas);
+      }
+
+      document.getElementById('lightboxModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      stopLightboxPlayback();
+      setContemplationMode(false);
+      if (ambientGain && audioCtx) {
+        ambientGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.15);
+      }
+      isSoundActive = false;
+      document.getElementById('lbSoundOffIcon').classList.remove('hidden');
+      document.getElementById('lbSoundOnIcon').classList.add('hidden');
+      document.getElementById('lbSoundLabel').textContent = 'Son coupé';
+
+      document.getElementById('lightboxModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function updatePlayPauseIcons() {
+      const pauseIcon = document.getElementById('lbPauseIcon');
+      const playIcon = document.getElementById('lbPlayIcon');
+      if (lbIsPlaying) {
+        pauseIcon.classList.remove('hidden');
+        playIcon.classList.add('hidden');
+      } else {
+        pauseIcon.classList.add('hidden');
+        playIcon.classList.remove('hidden');
+      }
+    }
+
+    function togglePlayPause() {
+      const htmlVideo = document.getElementById('lbHtmlVideo');
+      if (!htmlVideo.classList.contains('hidden')) {
+        if (htmlVideo.paused) {
+          htmlVideo.play();
+          lbIsPlaying = true;
+        } else {
+          htmlVideo.pause();
+          lbIsPlaying = false;
+        }
+      } else {
+        if (lbIsPlaying) {
+          lbElapsedPaused += (performance.now() - lbStartTime) / 1000;
+          lbIsPlaying = false;
+        } else {
+          lbStartTime = performance.now();
+          lbIsPlaying = true;
+        }
+      }
+      updatePlayPauseIcons();
+    }
+
+    /**
+     * 9. EXPORTATION DU FICHIER INDEX.HTML AUTONOME POUR GITHUB PAGES
+     */
+    function downloadStandaloneHtml() {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Fichier index.html téléchargé, prêt pour GitHub Pages.');
+    }
+
+    /**
+     * 10. NOTIFICATION TOAST DISCRÈTE
+     */
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3800);
+    }
+
+    /**
+     * 11. INITIALISATION DES ÉVÉNEMENTS AU CHARGEMENT
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadArtworks();
+      initHeroCanvas();
+      renderFilterTabs();
+      renderGallery();
+
+      // Boutons d'exportation index.html pour GitHub
+      document.getElementById('downloadHtmlBtn').addEventListener('click', downloadStandaloneHtml);
+      document.getElementById('footerDownloadHtmlBtn').addEventListener('click', downloadStandaloneHtml);
+
+      // Recherche en temps réel
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderGallery();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        currentCollection = 'Toutes les œuvres';
+        searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        renderFilterTabs();
+        renderGallery();
+      });
+
+      // Menu mobile
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileNav.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileNav.classList.add('hidden'));
+      });
+
+      // Bouton "Visionner l'œuvre phare" dans le Hero
+      document.getElementById('openShowreelBtn').addEventListener('click', () => {
+        currentCollection = 'Toutes les œuvres';
+        searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        renderFilterTabs();
+        renderGallery();
+        openLightbox(0);
+      });
+
+      // Événements Lightbox
+      document.getElementById('lbCloseBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lbPlayPauseBtn').addEventListener('click', togglePlayPause);
+      document.getElementById('lbSoundBtn').addEventListener('click', toggleAmbientAudio);
+      document.getElementById('lbContemplationBtn').addEventListener('click', () => {
+        setContemplationMode(!isContemplationMode);
+      });
+
+      document.getElementById('lbPrevBtn').addEventListener('click', () => openLightbox(activeLightboxIndex - 1));
+      document.getElementById('lbNextBtn').addEventListener('click', () => openLightbox(activeLightboxIndex + 1));
+      document.getElementById('lbMobilePrevBtn').addEventListener('click', () => openLightbox(activeLightboxIndex - 1));
+      document.getElementById('lbMobileNextBtn').addEventListener('click', () => openLightbox(activeLightboxIndex + 1));
+
+      // Barre de progression interactive dans la Lightbox
+      document.getElementById('lbProgressBar').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const htmlVideo = document.getElementById('lbHtmlVideo');
+        if (!htmlVideo.classList.contains('hidden') && htmlVideo.duration) {
+          htmlVideo.currentTime = ratio * htmlVideo.duration;
+        } else {
+          const art = filteredArtworks[activeLightboxIndex];
+          const total = art.durationSec || 30;
+          lbElapsedPaused = ratio * total;
+          lbStartTime = performance.now();
+        }
+      });
+
+      // Plein écran du lecteur
+      document.getElementById('lbFullscreenBtn').addEventListener('click', () => {
+        const container = document.getElementById('lbMediaContainer');
+        if (!document.fullscreenElement) {
+          container.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // Accordéon "Genèse & Workflow"
+      document.getElementById('toggleWorkflowBtn').addEventListener('click', () => {
+        const panel = document.getElementById('workflowPanel');
+        const chevron = document.getElementById('workflowChevron');
+        const isHidden = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden');
+        document.getElementById('toggleWorkflowBtn').setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+
+      // Fermeture Lightbox au clic extérieur ou touches clavier (Échap, Flèches)
+      document.getElementById('lightboxModal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightboxModal') closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const lbOpen = !document.getElementById('lightboxModal').classList.contains('hidden');
+        const curatorOpen = !document.getElementById('curatorModal').classList.contains('hidden');
+
+        if (e.key === 'Escape') {
+          if (isContemplationMode) {
+            setContemplationMode(false);
+          } else {
+            if (lbOpen) closeLightbox();
+            if (curatorOpen) document.getElementById('curatorModal').classList.add('hidden');
+          }
+        } else if (lbOpen) {
+          if (e.key === 'ArrowLeft') openLightbox(activeLightboxIndex - 1);
+          if (e.key === 'ArrowRight') openLightbox(activeLightboxIndex + 1);
+          if (e.key === ' ') {
+            e.preventDefault();
+            togglePlayPause();
+          }
+        }
+      });
+
+      // Mode « Conservateur » (Ajouter une œuvre)
+      const curatorModal = document.getElementById('curatorModal');
+      document.getElementById('openCuratorBtn').addEventListener('click', () => {
+        curatorModal.classList.remove('hidden');
+      });
+      document.getElementById('closeCuratorBtn').addEventListener('click', () => {
+        curatorModal.classList.add('hidden');
+      });
+      document.getElementById('cancelCuratorBtn').addEventListener('click', () => {
+        curatorModal.classList.add('hidden');
+      });
+
+      document.getElementById('curatorForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('artTitle').value.trim();
+        const collection = document.getElementById('artCollection').value;
+        const year = document.getElementById('artYear').value.trim() || '2026';
+        const duration = document.getElementById('artDuration').value.trim() || '00:30';
+        const videoUrl = document.getElementById('artVideoUrl').value.trim();
+        const note = document.getElementById('artNote').value.trim();
+        const camera = document.getElementById('artCamera').value.trim() || 'Mouvement contemplatif';
+        const tools = document.getElementById('artTools').value.trim() || 'Création IA & Post-production';
+
+        const styleMap = {
+          "Chefs-d'Œuvre Animés": 'van-gogh-starry',
+          'Peinture en Mouvement': 'afremov-autumn',
+          'Architectures Oniriques': 'dream-arch',
+          'Fictions & Cinéma': 'cinema-nebula'
+        };
+
+        const newArtwork = {
+          id: 'art-' + Date.now(),
+          title,
+          inspiration: 'Création originale',
+          collection,
+          year,
+          duration,
+          durationSec: 30,
+          videoUrl,
+          visualStyle: styleMap[collection] || 'afremov-autumn',
+          palette: ['#0E1420', '#D4AF37', '#3B6998', '#1E2A3A'],
+          note,
+          direction: 'Création originale ajoutée via l’espace Conservateur.',
+          camera,
+          tools
+        };
+
+        artworks.unshift(newArtwork);
+        saveArtworks();
+        currentCollection = 'Toutes les œuvres';
+        renderFilterTabs();
+        renderGallery();
+
+        e.target.reset();
+        curatorModal.classList.add('hidden');
+        showToast(`« ${title} » a été ajoutée à l'exposition.`);
+      });
+
+      // Réinitialiser la collection par défaut
+      document.getElementById('resetDemoDataBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        loadArtworks();
+        currentCollection = 'Toutes les œuvres';
+        renderFilterTabs();
+        renderGallery();
+        showToast('La collection permanente par défaut a été restaurée.');
+      });
+
+      // Formulaire de contact
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const feedback = document.getElementById('contactFeedback');
+        feedback.classList.remove('hidden');
+        e.target.reset();
+        setTimeout(() => {
+          feedback.classList.add('hidden');
+        }, 6000);
+      });
+    });
+  </script>
+</body>
+</html>
